@@ -18,20 +18,33 @@ The excel schema requires two sheets:
 * Columns
 
 Each sheet requires a set of "Target" and "Source" columns.
-* Target / Source Table is the way to unique name of the table.
+* Target / Source Table is the unique name of the table.
 * Target / Source Column is the column name on that respective table.  Its qualified name will `{Table}#{Column}`.
 * Target Type and Source Type are the pre-defined table type definitions.
 * Process Name is the unique name of the process being used to create the Target from the Source.
 * Process Type is the pre-defined type definition.
 * Process Name and Type are only provided on the Tables sheet.
-* Classifications are the table or column level classifications.
+* Target / Source Classifications are the table or column level classifications.  They are separated by semicolons (;) in the same cell.
 * A column Transformation is the expression that generated the column.  For example `a + b` or `CASE WHEN x=1 THEN ... ELSE ... END`.
 
 In addition, you can provide **additional attributes** for the table or column by adding another column and using the "Target", "Source", or "Process" prefix.
 
-For example, if you add a "Target data-type" attribute to the Columns sheet, the `from_excel` function would add that column's values to the generated Target entity's attributes.
+For example, if you add a "Target data-type" attribute to the Columns sheet, the `from_excel` function would add that column's values to the generated Target entity's attributes.  It would appear as:
+
+```
+{
+"attributes":{
+  "name": "SomeName"
+  "qualifiedName": "SomeQualifiedName",
+  "data-type": "Value-from-cell"
+  }
+}
+```
+
 
 ## Schema of Columns and Tables
+
+When using the `from_excel` function, the order of columns or sheets does not matter.
 
 ```
 COLUMNS SHEET [
@@ -49,6 +62,10 @@ TABLES SHEET [
 
 
 # Reading the Excel using `from_excel`
+
+See an end-to-end sample at [samples/sample_excel.py](https://github.com/wjohnson/pyapacheatlas/blob/master/samples/sample_excel.py).
+
+The example below demonstrates creating the template file, assuming it has been populated, reads in that file, and then prints the generated atlas entities.
 
 ```
 import json
