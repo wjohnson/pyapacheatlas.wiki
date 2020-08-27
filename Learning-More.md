@@ -1,0 +1,5 @@
+Where to learn more about Apache Atlas:
+
+* [Confluence Page](https://cwiki.apache.org/confluence/display/ATLAS/Atlas+Home)
+  * See Atlas Architecture > Atlas Model for more on the core types.
+* [V2 Rest APIs](http://atlas.apache.org/api/v2/index.html)
