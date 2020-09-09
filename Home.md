@@ -12,7 +12,7 @@ The package is broken up into several submodules:
   * Provides Entity and Relationship TypeDef support.
   * Provides a "What If" validator to help check if your entities are valid against a provided set of type defs.
 * readers
-  * The `excel` module provides the `from_excel` function that orchestrates the reading and processing of your excel "dump".
+  * The `ExcelReader` class provides the `parse_lineages` function that orchestrates the reading and processing of your excel "dump" for column and table lineages.  You can also `parse_bulk_entities` or `parse_entity_defs` to extract entities or their definitions, respectively.
+  * The `ExcelReader` also provides a quick template with the `ExcelReader.make_template(filepath)` method.
 * scaffolding
-  * Create an excel file that provides the required sheets and columns `from pyapacheatlas.scaffolding.templates import excel_template`.
   * Create a type definition "payload" that provides the table, column, table lineage process, column lineage process, table to column relationship, and table lineage to column lineage relationship.  `from pyapacheatlas.scaffolding import column_lineage_scaffolding`
