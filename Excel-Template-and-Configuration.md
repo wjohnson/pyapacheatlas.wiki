@@ -14,25 +14,26 @@ ExcelReader.make_template("./my_file_path.xlsx")
 
 The column headers discussed below and that you add are **CASE SENSITIVE**.
 
-The excel template provides three sheets:
+The excel template provides four sheets:
 
 * Tables - Used to define the Tables involved in this batch's column level lineage.
 * Columns - Used to define the Columns involved in this batch's column level lineage.
 * EntityDefs - Used to quickly define one or many entity types and their additional attributes.
+* BulkEntities - Used to create bulk entities without any complex lineage relationships.
 
 The Tables and Columns sheets require a set of "Target" and "Source" excel columns.
-* Target / Source Table is the unique name of the table.
-* Target / Source Column is the column name on that respective table.  Its qualified name will `{Table}#{Column}`.
-* Target Type and Source Type are the pre-defined table type definitions.
-* Process Name is the unique name of the process being used to create the Target from the Source.
-* Process Type is the pre-defined type definition.
-* Process Name and Type are only provided on the Tables sheet.
-* Target / Source Classifications are the table or column level classifications.  They are separated by semicolons (;) in the same cell.
+* Target / Source table is the unique name of the table.
+* Target / Source column is the column name on that respective table.  Its qualified name will `{Table}#{Column}`.
+* Target / Source type are the pre-defined table type definitions.
+* Process name is the unique name of the process being used to create the Target from the Source.
+* Process type is the pre-defined type definition.
+* Process name and type are only provided on the Tables sheet.
+* Target / Source classifications are the table or column level classifications.  They are separated by semicolons (;) in the same cell.  This can be customized with the `ExcelConfiguration(separate
 * A column Transformation is the expression that generated the column.  For example `a + b` or `CASE WHEN x=1 THEN ... ELSE ... END`.
 
 In addition, you can provide **additional attributes** for the table or column by adding another column and using the "Target", "Source", or "Process" prefix.
 
-For example, if you add a "Target data-type" attribute to the Columns sheet, the `from_excel` function would add that column's values to the generated Target entity's attributes.  It would appear as:
+For example, if you add a "Target data-type" attribute to the Columns sheet, the `parse_lineages` function would add that column's values to the generated Target entity's attributes.  It would appear as:
 
 ```
 {
@@ -47,19 +48,21 @@ For example, if you add a "Target data-type" attribute to the Columns sheet, the
 
 ## Schema of Columns and Tables
 
-When using the `from_excel` function, the order of columns or sheets does not matter.
+When using the `parse_lineages` function, the order of columns or sheets does not matter.
+
+Please note that the column names are **case sensitive** and should follow Java camelCase style.
 
 ```
 COLUMNS Lineage SHEET [
-    "Target Table", "Target Column", "Target Classifications",
-    "Source Table", "Source Column", "Source Classifications",
-    "Transformation"
+    "Target table", "Target column", "Target classifications",
+    "Source table", "Source column", "Source classifications",
+    "transformation"
 ]
 
 TABLES Lineage SHEET [
-    "Target Table", "Target Type", "Target Classifications",
-    "Source Table", "Source Type", "Source Classifications",
-    "Process Name", "Process Type"
+    "Target table", "Target type", "Target classifications",
+    "Source table", "Source type", "Source classifications",
+    "Process name", "Process type"
 ]
 ENTITYDEF_TEMPLATE = [
     "Entity TypeName", "name", "description",
@@ -139,5 +142,6 @@ When you instantiate the ExcelConfiguration, you can provide the following param
 * target_prefix: Defaults to "Target" and represents the prefix of the columns in Excel to be considered related to the target table or column.
 * process_prefix: Defaults to "Process" and represents the prefix of the columns in Excel to be considered related to the table process.
 * column_transformation_name: Defaults to "Transformation" and identifies the column that represents the transformation for a specific column.
+* value_separator: Defaults to ';' (semi-colon) and provides the way multi-valued fields are parsed (currently only supported for classifications).
 
 However, the suffixes for the required columns cannot be changed.  See [Schema of Columns and Tables](#schema-of-columns-and-tables).
