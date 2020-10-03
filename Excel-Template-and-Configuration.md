@@ -49,7 +49,7 @@ For example, if you add a "Target data-type" attribute to the Columns sheet, the
 
 ## BulkEntities tab
 
-In this tab, you bulk load entities without creating a complex column or table level lineage between entities.  The most common use for this tab is to just upload a set of tables and their respective columns.  One row would represent a table and the multiple rows would represent a column.  In order to make that "relationship" happen, you must provide a `(Relationship) table` column and provide the qualified name of the table entity you defined earlier in the sheet.  Without that (Relationship) table column, the columns would be unattached.
+In this tab, you bulk load entities without creating a complex column or table level lineage between entities.  The most common use for this tab is to just upload a set of tables and their respective columns.  One row would represent a table and the multiple rows would represent a column.  In order to make that "relationship" happen, you must provide a `[Relationship] table` column and provide the qualified name of the table entity you defined earlier in the sheet.  Without that [Relationship] table column, the columns would be unattached.
 
 A special note, be sure that your column and table types (as indicated by the `typeName` column) can accept a "Relationship Attribute" of "table" and "columns" as they are typically defined.  See the [Column Lineage: Hive Bridge Style](https://github.com/wjohnson/pyapacheatlas/wiki/Column-Lineage:-Hive-Bridge-Style) page for more details on relationships.
 
