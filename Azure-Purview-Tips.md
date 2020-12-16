@@ -93,10 +93,15 @@ if __name__ == "__main__":
             "composeSchema":  ts.to_json(minimum=True)
             # Alternatively, if you know the guid, your reference is simpler
             # And you don't need to upload / instantiate a "dummy" of your existing tabular_schema.
+            # You can also get an entity by name using atlas_client.get_entity method
+            # ts_guid = atlas_client.get_entity(qualifiedName="pyapache://demotabschema", typeName="tabular_schema")
             #"composeSchema": {"guid": "cdd919a0-your-guid-a896-18f6f6f60000"}
         }
     )
 
+    # When updating the column, you need the tabular schema entity ONLY if you are using the "header"
+    # method (AtlasEntity.to_json(minimum=True)). If you are using the guid in the column's composeSchema
+    # you don't need to upload the tabular schema object.
     results = atlas_client.upload_entities( [updated_col01.to_json(), ts.to_json() ] )
 
     print(json.dumps(results, indent=2))
