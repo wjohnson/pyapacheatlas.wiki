@@ -23,7 +23,7 @@
 |EntityREST|/v2/entity/guid/{guid}/classifications|GET|:x:|
 |EntityREST|/v2/entity/guid/{guid}/classifications|POST|:x:|
 |EntityREST|/v2/entity/guid/{guid}/classifications|PUT|:x:|
-|EntityREST|/v2/entity/guid/{guid}/header|GET|:x:|
+|EntityREST|/v2/entity/guid/{guid}/header|GET|AtlasClient.get_entity_header|
 |EntityREST|/v2/entity/guid/{guid}/labels|DELETE|:x:|
 |EntityREST|/v2/entity/guid/{guid}/labels|POST|:x:|
 |EntityREST|/v2/entity/guid/{guid}/labels|PUT|:x:|
