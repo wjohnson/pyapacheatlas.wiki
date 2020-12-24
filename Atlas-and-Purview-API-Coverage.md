@@ -88,8 +88,8 @@
 |TypesREST|/v2/types/typedefs/headers|GET|AtlasClient._get_typedefs_header|
 |TypesREST|/v2/types/businessmetadatadef/guid/{guid}|GET|:x:|
 |TypesREST|/v2/types/businessmetadatadef/name/{name}|GET|:x:|
-|TypesREST|/v2/types/classificationdef/guid/{guid}|GET|:x:|
-|TypesREST|/v2/types/classificationdef/name/{name}|GET|:x:|
+|TypesREST|/v2/types/classificationdef/guid/{guid}|GET|AtlasClient.get_typedef(TypeCategory.CLASSIFICATION, guid=)|
+|TypesREST|/v2/types/classificationdef/name/{name}|GET|AtlasClient.get_typedef(TypeCategory.CLASSIFICATION, guid=)|
 |TypesREST|/v2/types/entitydef/guid/{guid}|GET|AtlasClient.get_typedef(TypeCategory.ENTITY, guid=)|
 |TypesREST|/v2/types/entitydef/name/{name}|GET|AtlasClient.get_typedef(TypeCategory.ENTITY, name=)|
 |TypesREST|/v2/types/enumdef/guid/{guid}|GET|AtlasClient.get_typedef(TypeCategory.ENUM, guid=)|
