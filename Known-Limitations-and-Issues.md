@@ -13,7 +13,7 @@
   * For example, a table entity must be declared before a column entity uses it and references it in the (Relationship) table column.
 
 ### parse_update_lineage
-* Does not support multiple input or outputs.
 * If you pass in an existing Process's qualified name and type, you will overwrite the input and outputs.
+  * **This is mitigated by using the N/A keyword in the target or source qualified name field.**
   * This will not affect other attributes, as it will do a partial update and only affect the process' name, inputs, and outputs attributes.
   * This means, if you pass in only an input, any output on the existing process will be deleted and vice versa.
