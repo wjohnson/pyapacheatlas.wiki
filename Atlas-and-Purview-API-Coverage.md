@@ -100,7 +100,7 @@ The below table shows which API endpoints are implemented in the PyApacheAtlas p
 |TypesREST|/v2/types/relationshipdef/name/{name}|GET|:heavy_check_mark: AtlasClient.get_typedef(TypeCategory.RELATIONSHIP, name=)|
 |TypesREST|/v2/types/structdef/guid/{guid}|GET|:heavy_check_mark: AtlasClient.get_typedef(TypeCategory.STRUCT, guid=)|
 |TypesREST|/v2/types/structdef/name/{name}|GET|:heavy_check_mark: AtlasClient.get_typedef(TypeCategory.STRUCT, name=)|
-|TypesREST|/v2/types/typedef/guid/{guid}|GET|:x:|
-|TypesREST|/v2/types/typedef/name/{name}|GET|:x:|
+|TypesREST|/v2/types/typedef/guid/{guid}|GET|:heavy_check_mark: AtlasClient.get_typedef|
+|TypesREST|/v2/types/typedef/name/{name}|GET|:heavy_check_mark: AtlasClient.get_typedef|
 |TypesREST|/v2/types/typedef/name/{typeName}|DELETE|:heavy_check_mark: AtlasClient.delete_type|
 
