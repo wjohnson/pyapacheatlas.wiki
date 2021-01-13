@@ -7,3 +7,9 @@ Where to learn more about Apache Atlas:
 Where to learn more about Azure Purview:
 
 * [Azure Purview Docs](https://docs.microsoft.com/en-us/azure/purview/)
+
+## Additional Samples
+
+Want to see how others are using PyApacheAtlas?  Here's a list of some folks using the package to do interesting things!
+
+* [Purview API with Synapse](http://rakirahman.me/purview-api-with-synapse/)
