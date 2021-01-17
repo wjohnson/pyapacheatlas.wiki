@@ -113,7 +113,7 @@ At time of writing, PowerBI lineage seems to not always include the source table
 
 You can "hook up" the lineage to an existing entity with the script below. However, an "Incremental Scan" will overwrite the changes.
 
-``python
+```python
 LINEAGE_TO_CHANGE_QUALIFIED_NAME = ""
 LINEAGE_TO_CHANGE_NAME = ""
 LINEAGE_TO_CHANGE_TYPE = "powerbi_dataset_process"
