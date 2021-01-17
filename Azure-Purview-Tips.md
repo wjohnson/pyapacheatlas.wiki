@@ -106,3 +106,48 @@ if __name__ == "__main__":
 
     print(json.dumps(results, indent=2))
 ```
+
+# Update PowerBI Lineage
+
+At time of writing, PowerBI lineage seems to not always include the source table but instead points to a generic database / table entity.
+
+You can "hook up" the lineage to an existing entity with the script below. However, an "Incremental Scan" will overwrite the changes.
+
+``python
+LINEAGE_TO_CHANGE_QUALIFIED_NAME = ""
+LINEAGE_TO_CHANGE_NAME = ""
+LINEAGE_TO_CHANGE_TYPE = "powerbi_dataset_process"
+
+# Update these to be the existing source entity that should
+# Link to your Power BI dataset as above.
+SOURCE_QUALIFIED_NAME = ""
+SOURCE_NAME = ""
+SOURCE_TYPE = ""
+# A second scenario would have us appending to an existing process
+# To do that, we need to query for the existing entity
+dummy_existing_process = AtlasProcess(
+    name=LINEAGE_TO_CHANGE_NAME,
+    typeName=LINEAGE_TO_CHANGE_TYPE,
+    qualified_name=LINEAGE_TO_CHANGE_QUALIFIED_NAME,
+    inputs=None,  # Set to None so no update will occur
+    outputs=None,  # We will update this with .outputs below
+    guid=-104
+)
+real_existing_process = client.get_entity(
+    typeName=LINEAGE_TO_CHANGE_TYPE,
+    qualifiedName=LINEAGE_TO_CHANGE_QUALIFIED_NAME
+)["entities"][0]
+
+# Create one more output to be added.
+one_more_input = AtlasEntity(
+    name=SOURCE_NAME,
+    typeName=SOURCE_TYPE,
+    qualified_name=SOURCE_QUALIFIED_NAME,
+    guid=-103
+)
+# Add the existing and new output to the dummy process
+dummy_existing_process.inputs = [one_more_input]
+
+complex_results = client.upload_entities( batch=[dummy_existing_process, one_more_input] )
+print(json.dumps(complex_results, indent=2))
+```
