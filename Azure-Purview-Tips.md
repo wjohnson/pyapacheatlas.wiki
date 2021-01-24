@@ -27,7 +27,7 @@ from pyapacheatlas.readers import ExcelConfiguration, ExcelReader
 
 if __name__ == "__main__":
     oauth = ServicePrincipalAuthentication() # See samples for instantiation
-    atlas_client = AtlasClient() # See samples for instantiation
+    atlas_client = PurviewClient() # See samples for instantiation
     
     # Create a Tabular Schema entity
     ts = AtlasEntity(
@@ -150,4 +150,48 @@ dummy_existing_process.inputs = [one_more_input]
 
 complex_results = client.upload_entities( batch=[dummy_existing_process, one_more_input] )
 print(json.dumps(complex_results, indent=2))
+```
+
+# Update Power BI Dataset Schema with tabular_schema Relationship Attribute
+
+At this time, Purview does not provide column level information for Power BI Datasets. If you'd like to add that column level lineage, you can do so by using the tabular_schema relationship attribute and associating a tabular schema entity with the powerbi dataset and one or more column entities.
+
+The below sample creates a "dummy" power bi dataset (that I assume already exists), creates a new tabular schema, and one column for the schema.
+
+```python
+import json
+import os
+
+from pyapacheatlas.auth import ServicePrincipalAuthentication
+from pyapacheatlas.core.client import PurviewClient
+from pyapacheatlas.core import AtlasEntity
+from pyapacheatlas.core.util import GuidTracker
+
+oauth = ServicePrincipalAuthentication() # See samples for instantiation
+client = PurviewClient() # See samples for instantiation
+
+gt = GuidTracker()
+# Set table to match your powerbi_dataset
+table = AtlasEntity("Stocks2", "powerbi_dataset", "pyapacheatlas://pbi/demo_dataset_with_schema", guid=gt.get_guid())
+# Create a tabular_schema
+ts = AtlasEntity("mytabschema", "tabular_schema", "pyapacheatlas://pbi/demo_dataset_with_schema/ts", guid=gt.get_guid())
+# Create columns that you want to add (requires a type attribute)
+c1 = AtlasEntity("c1", "column", "pyapacheatlas://pbi/demo_dataset_with_schema#c1", guid=gt.get_guid())
+c1.attributes.update({"type":"int"})
+
+# Add the relationships the schema has columns, the table has a schema and workspace
+ts.addRelationship(columns=[c1.to_json(minimum=True)])
+table.addRelationship(tabular_schema=ts)
+
+
+# If you want to create a dataset from scratch, you also need a workspace
+# you'll add a workspace relationship and then upload everything together
+# workspace = AtlasEntity("MyPBIWorkspace", "powerbi_workspace", "pyapacheatlas://pbi", guid=gt.get_guid())
+# table.addRelationship(workspace=workspace)
+# results = client.upload_entities(batch = [workspace, table, ts, c1])
+
+# Upload the dataset, tabular_schema, and column(s)
+results = client.upload_entities(batch = [table, ts, c1])
+
+print(json.dumps(results, indent=2))
 ```
