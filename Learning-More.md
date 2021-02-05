@@ -13,3 +13,4 @@ Where to learn more about Azure Purview:
 Want to see how others are using PyApacheAtlas?  Here's a list of some folks using the package to do interesting things!
 
 * [Purview API with Synapse](http://rakirahman.me/purview-api-with-synapse/)
+* [Advancing Spark - Manual Lineage with the Purview PyApacheAtlas API](https://www.youtube.com/watch?v=H0Smgxr3w90&feature=youtu.be)
