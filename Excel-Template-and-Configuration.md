@@ -8,7 +8,7 @@ After installing PyApacheAtlas, run this command in the terminal to create an ex
 python -m pyapacheatlas --make-template ./template.xlsx
 ```
 
-# Excel Template Schema
+# Excel Template Tabs and Their Uses
 
 The column headers discussed below and that you add are **CASE SENSITIVE**.
 
@@ -132,23 +132,23 @@ For example, if you add a "Target data-type" attribute to the Columns sheet, the
 }
 ```
 
-
-## Schema of Columns and Tables
+## Required Columns for Each Tab
 
 This section defines what are the required headers for each tab.
 
 Please note that the column names are **case sensitive** and should follow Java camelCase style unless otherwise noted.
 
 ```python
-"FineGrainColumnLineage": [
-            "Target table", "Target column", "Target classifications",
-            "Source table", "Source column", "Source classifications",
-            "transformation"
-        ]
-"TablesLineage": [
-    "Target table", "Target type", "Target classifications",
-    "Source table", "Source type", "Source classifications",
-    "Process name", "Process type"
+"BulkEntities": [
+    "typeName", "name", "qualifiedName"
+]
+"ClassificationDefs": [
+    "classificationName", "entityTypes", "description"
+]
+"ColumnMapping": [
+    "Source qualifiedName", "Source column", "Target qualifiedName", 
+    "Target column", "Process qualifiedName", "Process typeName",
+    "Process name"
 ]
 "EntityDefs": [
     "Entity TypeName", "name", "description",
@@ -157,25 +157,24 @@ Please note that the column names are **case sensitive** and should follow Java 
     "valuesMaxCount", "cardinality", "includeInNotification",
     "indexType", "isIndexable"
 ]
-"ClassificationDefs": [
-    "classificationName", "entityTypes", "description"
-]
-"BulkEntities": [
-    "typeName", "name", "qualifiedName"
-]
 "UpdateLineage": [
     "Target typeName", "Target qualifiedName", "Source typeName",
     "Source qualifiedName", "Process name", "Process qualifiedName",
     "Process typeName"
 ]
-"ColumnMapping": [
-    "Source qualifiedName", "Source column", "Target qualifiedName", 
-    "Target column", "Process qualifiedName", "Process typeName",
-    "Process name"
+"FineGrainColumnLineage": [
+    "Target table", "Target column", "Target classifications",
+    "Source table", "Source column", "Source classifications",
+    "transformation"
+]
+"TablesLineage": [
+    "Target table", "Target type", "Target classifications",
+    "Source table", "Source type", "Source classifications",
+    "Process name", "Process type"
 ]
 ```
 
-# Reading the Excel using the `parse_*` family of methods
+# Reading Excel using the `parse_*` family of methods
 
 The `parse_*` functions facilitates reading the excel file and extracting out the content into Python / Json objects.
 
@@ -195,5 +194,3 @@ When you instantiate the ExcelConfiguration, you can provide the following param
 * process_prefix: Defaults to "Process" and represents the prefix of the columns in Excel to be considered related to the table process.
 * column_transformation_name: Defaults to "Transformation" and identifies the column that represents the transformation for a specific column.
 * value_separator: Defaults to ';' (semi-colon) and provides the way multi-valued fields are parsed (currently only supported for classifications).
-
-However, the suffixes for the required columns cannot be changed.  See [Schema of Columns and Tables](#schema-of-columns-and-tables).
