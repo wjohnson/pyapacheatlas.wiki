@@ -21,4 +21,4 @@ The package is broken up into several submodules:
 * scaffolding
   * Create a type definition "payload" that provides the table, column, table lineage process, column lineage process, table to column relationship, and table lineage to column lineage relationship.  `from pyapacheatlas.scaffolding import column_lineage_scaffolding`.
 
-  Thank you for your interest in using PyApacheAtlas!  Please be sure to take a look at the more detailed pages in the wiki to get more specific information on the [Excel Reader](Excel-Template-and-Configuration.md) and [Azure Purview Tips](Azure-Purview-Tips.md).
+  Thank you for your interest in using PyApacheAtlas!  Please be sure to take a look at the more detailed pages in the wiki to get more specific information on the [Excel Reader](Excel-Template-and-Configuration) and [Azure Purview Tips](Azure-Purview-Tips).
